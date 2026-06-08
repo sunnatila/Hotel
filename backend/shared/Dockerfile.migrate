@@ -1,0 +1,15 @@
+# One-shot image that applies database migrations with `alembic upgrade head`.
+FROM python:3.12-slim
+
+ENV PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /app
+
+# Copy the shared package and install it together with its dependencies
+# (alembic, sqlalchemy, asyncpg, ...).
+COPY . .
+RUN pip install .
+
+# Apply all migrations up to the latest revision.
+CMD ["alembic", "upgrade", "head"]

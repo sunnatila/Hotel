@@ -1,0 +1,146 @@
+{
+  "common": {
+    "back": "Orqaga",
+    "cancel": "Bekor qilish",
+    "confirm": "Tasdiqlash",
+    "save": "Saqlash",
+    "loading": "Yuklanmoqda…",
+    "currency": "UZS"
+  },
+  "nav": {
+    "home": "Bosh sahifa",
+    "menu": "Menyu",
+    "cart": "Savatcha",
+    "orders": "Buyurtmalar",
+    "services": "Xizmatlar",
+    "info": "Ma'lumot"
+  },
+  "orders": {
+    "title": "Mening buyurtmalarim",
+    "empty": "Hali biror buyurtma qilmagansiz.",
+    "browseMenu": "Menyuga o'tish",
+    "items": "{{count}} ta mahsulot",
+    "items_plural": "{{count}} ta mahsulot",
+    "placedAt": "Berilgan vaqt",
+    "viewDetails": "Tafsilotlarni ko'rish"
+  },
+  "welcome": {
+    "greeting": "Xush kelibsiz, {{name}}",
+    "noStay": "Iltimos, qabulxonada ro'yxatdan o'ting",
+    "orderFood": "Taom buyurtma qilish",
+    "hotelServices": "Mehmonxona xizmatlari",
+    "information": "Ma'lumot",
+    "checkout": "Chiqishni so'rash",
+    "settings": "Sozlamalar",
+    "callReception": "Resepshen"
+  },
+  "menu": {
+    "title": "Menyu",
+    "locked": "Menyu mavjud emas",
+    "lockedHint": "{{room}} xonasi band qilinmagan. Buyurtma berish uchun qabulxonada ro'yxatdan o'ting.",
+    "lockedAction": "Bosh sahifaga",
+    "search": "Menyudan qidirish…",
+    "categories": {
+      "all": "Hammasi",
+      "drinks": "Ichimliklar",
+      "food": "Taomlar",
+      "snacks": "Yengil taomlar",
+      "alcohol": "Alkogolli ichimliklar"
+    },
+    "addToCart": "Qo'shish",
+    "viewCart": "Savatchani ko'rish",
+    "empty": "Hech narsa topilmadi"
+  },
+  "cart": {
+    "title": "Buyurtmangiz",
+    "empty": "Savatcha bo'sh",
+    "notes": "Maxsus izoh (masalan: piyozsiz)",
+    "subtotal": "Jami",
+    "placeOrder": "Buyurtma berish",
+    "remove": "O'chirish",
+    "browseMenu": "Menyuga qaytish"
+  },
+  "order": {
+    "title": "Buyurtma holati",
+    "summary": "Buyurtma tarkibi",
+    "received": "Qabul qilindi",
+    "preparing": "Tayyorlanmoqda",
+    "onTheWay": "Yo'lda",
+    "delivered": "Yetkazildi",
+    "estimate": "Taxminan 15–20 daqiqa",
+    "cancel": "Buyurtmani bekor qilish",
+    "rate": "Tajribangizni baholang",
+    "deliveredTitle": "Yoqimli ishtaha!",
+    "deliveredHint": "Buyurtmangiz yetkazildi. To'lov xona hisobiga qo'shildi.",
+    "ratePrompt": "Qanday bo'ldi?",
+    "rateOptional": "Izoh qoldiring (ixtiyoriy)",
+    "rateSubmit": "Yuborish",
+    "rateThanks": "Fikr-mulohaza uchun rahmat!",
+    "orderAgain": "Yana buyurtma berish",
+    "done": "Tugatish"
+  },
+  "services": {
+    "title": "Mehmonxona xizmatlari",
+    "callReception": "Resepshenga qo'ng'iroq",
+    "callNow": "Hozir qo'ng'iroq qilish",
+    "callRinging": "Resepshen chaqirilmoqda…",
+    "callConnecting": "Ulanmoqda…",
+    "callInProgress": "Ulandi — bemalol gapiring",
+    "callHangup": "Tugatish",
+    "callEnded": "Qo'ng'iroq tugadi.",
+    "callOrDial": "Yoki to'g'ridan-to'g'ri qo'ng'iroq",
+    "callOrLater": "Yoki xabar yuboring",
+    "callReceptionHint": "Resepshenga to'g'ridan-to'g'ri qo'ng'iroq qilish uchun raqamni bosing.",
+    "callReceptionOr": "Yoki — resepshenga xabar yuboring:",
+    "callReceptionPlaceholder": "Xabaringizni yozing…",
+    "callReceptionRequest": "Xabar yuborish",
+    "housekeeping": "Tozalashni so'rash",
+    "problem": "Muammo haqida xabar",
+    "wakeup": "Uyg'otish qo'ng'irog'i",
+    "extras": "Qo'shimcha sochiq / yostiq",
+    "taxi": "Taksi chaqirish",
+    "submitted": "Murojaat yuborildi",
+    "comingSoon": "Tez orada"
+  },
+  "info": {
+    "title": "Mehmonxona ma'lumotlari",
+    "wifi": "Wi-Fi",
+    "wifiSsid": "Tarmoq",
+    "wifiPassword": "Parol",
+    "copy": "Nusxa olish",
+    "copied": "Nusxa olindi!",
+    "hours": "Ish vaqti",
+    "phone": "Telefon ro'yxati",
+    "map": "Mehmonxona xaritasi",
+    "checkoutInfo": "Chiqish",
+    "checkoutTime": "Chiqish 12:00 gacha. Kechiktirish uchun resepshenga murojaat qiling."
+  },
+  "checkoutRequest": {
+    "title": "Chiqishni so'rash",
+    "explain": "Resepshen kalitlarni yig'ib olish uchun keladi.",
+    "estimate": "Taxminiy hisob",
+    "request": "Chiqishni so'rash",
+    "submitted": "Resepshenga xabar berildi. Mehmonxonamizga tashrif buyurganingiz uchun rahmat!"
+  },
+  "waiting": {
+    "hotel": "GRANDSTAY MEHMONXONASI",
+    "title": "Xush kelibsiz",
+    "subtitle": "{{room}}-xona hozir band emas",
+    "instructions": "Xizmatlardan foydalanish uchun qabulxonada ro'yxatdan o'ting.",
+    "ready": "Sizning xonangiz ro'yxatdan o'tilishi bilan planshet faollashadi.",
+    "missingTitle": "Planshetni qaytadan ulash kerak",
+    "missingHint": "Bu planshet endi mavjud bo'lmagan xonaga ulanganday. Iltimos, ⚙️ tugmasini bosing va qabulxonada qaytadan ro'yxatdan o'tkazing."
+  },
+  "setup": {
+    "title": "Planshetni sozlash",
+    "subtitle": "Bu planshet hali xonaga bog'lanmagan. Resepshen xodimi ma'lumotlarni kiritadi.",
+    "roomNumber": "Xona raqami",
+    "deviceToken": "Qurilma tokeni",
+    "tokenHint": "Xodim ilovasida → Sozlamalar → Integratsiyalar bo'limidan yarating",
+    "bind": "Xonaga bog'lash",
+    "errorMissing": "Ikkala maydon ham to'ldirilishi kerak",
+    "errorInvalidRoom": "Xona topilmadi",
+    "errorInvalidToken": "Server tokenni rad etdi",
+    "edit": "Xonani o'zgartirish"
+  }
+}

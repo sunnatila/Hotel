@@ -1,0 +1,72 @@
+# Pre-commit hooks — keep local commits aligned with CI's lint stage.
+# Install once with:  pip install pre-commit && pre-commit install
+# Run on all files:   pre-commit run --all-files
+
+repos:
+  # ---- Generic hygiene ----------------------------------------------------
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+        args: [--allow-multiple-documents]
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=500]
+      - id: mixed-line-ending
+        args: [--fix=lf]
+
+  # ---- Python (ruff + black + mypy) --------------------------------------
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.6.9
+    hooks:
+      - id: ruff
+        args: [--fix]
+        files: ^backend/
+      - id: ruff-format
+        files: ^backend/
+
+  - repo: https://github.com/psf/black
+    rev: 24.10.0
+    hooks:
+      - id: black
+        files: ^backend/
+        language_version: python3.12
+
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.11.2
+    hooks:
+      - id: mypy
+        files: ^backend/
+        args: [--ignore-missing-imports]
+        additional_dependencies:
+          - "pydantic>=2"
+          - "sqlalchemy>=2"
+
+  # ---- Frontend (prettier + eslint) --------------------------------------
+  - repo: https://github.com/pre-commit/mirrors-prettier
+    rev: v4.0.0-alpha.8
+    hooks:
+      - id: prettier
+        files: ^(frontend|frontend-guest)/.*\.(ts|tsx|js|jsx|json|css|md)$
+
+  - repo: https://github.com/pre-commit/mirrors-eslint
+    rev: v9.12.0
+    hooks:
+      - id: eslint
+        files: ^(frontend|frontend-guest)/.*\.(ts|tsx|js|jsx)$
+        additional_dependencies:
+          - eslint@9.12.0
+          - typescript@5.6.2
+          - "@typescript-eslint/parser@8.8.0"
+          - "@typescript-eslint/eslint-plugin@8.8.0"
+
+  # ---- Secrets scan -------------------------------------------------------
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.5.0
+    hooks:
+      - id: detect-secrets
+        args: ["--baseline", ".secrets.baseline"]
+        exclude: package-lock\.json|\.lock$

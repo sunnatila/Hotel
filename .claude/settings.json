@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(PYTHONIOENCODING=utf-8 py c:/Users/HP/Desktop/programming/_bmad/scripts/resolve_customization.py *)",
+      "Bash(PYTHONIOENCODING=utf-8 py \"c:/Users/HP/Desktop/programming/_bmad/scripts/resolve_customization.py\" *)",
+      "Bash(py -3 -c \"import sys; sys.stdout = open*)",
+      "Read(c:/Users/HP/Desktop/programming/**)",
+      "Read(c:/Users/HP/Desktop/programming/.claude/skills/**)",
+      "Bash(docker compose *)",
+      "Bash(docker exec *)",
+      "Bash(pytest *)",
+      "Bash(pip install *)",
+      "Bash(pip3 install *)",
+      "Bash(py -m pip *)"
+    ]
+  }
+}

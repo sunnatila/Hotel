@@ -1,0 +1,100 @@
+# HotelOS production alert rules.
+#
+# Two severity tiers used downstream:
+#   * critical — page someone NOW (paid an alert tax for false positives)
+#   * warning  — investigate in working hours (something is off)
+#
+# Every alert carries enough labels for AlertManager routing
+# (severity, service, family) and an annotations.summary/description
+# that's safe to dump straight into a chat message.
+
+groups:
+  - name: service-health
+    rules:
+      - alert: ServiceDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: critical
+          family: availability
+        annotations:
+          summary: "{{ $labels.job }} is down"
+          description: "Prometheus has been failing to scrape {{ $labels.job }} ({{ $labels.instance }}) for over a minute. Check container logs."
+
+      - alert: HighErrorRate
+        # 5xx > 5% of total over the last 5 minutes.
+        expr: |
+          (
+            sum by (job) (
+              rate(hotelos_http_requests_total{status=~"5.."}[5m])
+            )
+            /
+            sum by (job) (rate(hotelos_http_requests_total[5m]))
+          ) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+          family: errors
+        annotations:
+          summary: "{{ $labels.job }} 5xx error rate >5%"
+          description: "{{ $labels.job }} is returning 5xx on more than 5% of requests over the last 5 minutes."
+
+      - alert: SlowResponse
+        # p95 latency above 2s for 10 minutes.
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum by (job, le) (
+              rate(hotelos_http_requests_duration_seconds_bucket[5m])
+            )
+          ) > 2
+        for: 10m
+        labels:
+          severity: warning
+          family: latency
+        annotations:
+          summary: "{{ $labels.job }} p95 latency above 2s"
+          description: "{{ $labels.job }} is taking more than 2s for the 95th-percentile request over 10 minutes."
+
+  - name: hotelos-domain
+    rules:
+      - alert: CriticalMaintenanceOpen
+        # At least one critical maintenance request that has been open
+        # for 15 minutes — someone needs to act.
+        expr: maintenance_requests_created_total - maintenance_requests_resolved_total > 0
+        for: 15m
+        labels:
+          severity: warning
+          family: maintenance
+        annotations:
+          summary: "Open maintenance requests pending"
+          description: "There have been open maintenance requests for >15 minutes. Check the Maintenance page."
+
+      - alert: NoWebSocketConnections
+        # No staff browsers connected for an hour during operating
+        # window — likely the front desk lost connectivity.
+        expr: hotelos_active_websocket_connections == 0
+        for: 1h
+        labels:
+          severity: warning
+          family: connectivity
+        annotations:
+          summary: "No staff browsers connected to ws-gateway"
+          description: "No staff WebSocket clients connected for the last hour. The console may be unreachable from the floor."
+
+      - alert: OrderBacklog
+        # If the rate of new orders is much higher than delivered
+        # orders over 10 minutes, the kitchen is falling behind.
+        expr: |
+          (
+            rate(room_service_orders_created_total[10m])
+            -
+            rate(room_service_orders_delivered_total[10m])
+          ) > 0.05
+        for: 15m
+        labels:
+          severity: warning
+          family: orders
+        annotations:
+          summary: "Kitchen is falling behind on room-service orders"
+          description: "New orders are coming in faster than they're being delivered over the past 15 minutes."

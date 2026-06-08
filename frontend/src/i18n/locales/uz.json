@@ -1,0 +1,573 @@
+{
+  "nav": {
+    "dashboard": "Boshqaruv paneli",
+    "rooms": "Xonalar",
+    "guests": "Mehmonlar",
+    "housekeeping": "Tozalash",
+    "orders": "Buyurtmalar",
+    "guestRequests": "Mehmon so'rovlari",
+    "maintenance": "Texnik xizmat",
+    "settings": "Sozlamalar"
+  },
+  "header": {
+    "search": "Qidirish…",
+    "signOut": "Chiqish",
+    "openNav": "Menyuni ochish",
+    "collapseNav": "Yonpanelni yig'ish",
+    "notifications": "Bildirishnomalar"
+  },
+  "common": {
+    "save": "Saqlash",
+    "saveChanges": "O'zgarishlarni saqlash",
+    "cancel": "Bekor qilish",
+    "delete": "O'chirish",
+    "remove": "Olib tashlash",
+    "edit": "Tahrirlash",
+    "add": "Qo'shish",
+    "new": "Yangi",
+    "back": "Orqaga",
+    "loading": "Yuklanmoqda…",
+    "refresh": "Yangilash",
+    "search": "Qidirish",
+    "confirm": "Tasdiqlash",
+    "submit": "Yuborish",
+    "start": "Boshlash",
+    "fulfill": "Bajarildi",
+    "done": "Tugatish",
+    "yes": "Ha",
+    "no": "Yo'q",
+    "ok": "OK",
+    "actions": "Amallar",
+    "all": "Barchasi",
+    "total": "jami",
+    "open": "Ochiq",
+    "closed": "Yopiq",
+    "active": "Faol",
+    "disabled": "O'chirilgan",
+    "enable": "Yoqish",
+    "disable": "O'chirib qo'yish",
+    "pending": "Kutilmoqda",
+    "inProgress": "Jarayonda",
+    "fulfilled": "Bajarildi",
+    "cancelled": "Bekor qilindi",
+    "today": "Bugun",
+    "thisWeek": "So'nggi 7 kun",
+    "thisMonth": "So'nggi 30 kun",
+    "allTime": "Barcha vaqt",
+    "deleting": "O'chirilmoqda…",
+    "saving": "Saqlanmoqda…",
+    "creating": "Yaratilmoqda…",
+    "nothingToChange": "O'zgartirish uchun hech narsa yo'q.",
+    "areYouSure": "Ishonchingiz komilmi?",
+    "cannotUndo": "Bu amalni qaytarib bo'lmaydi.",
+    "previous": "Oldingi",
+    "next": "Keyingi"
+  },
+  "dialogs": {
+    "checkin": {
+      "title": "Yangi joylashtirish",
+      "guestName": "To'liq ism",
+      "passport": "Pasport",
+      "phone": "Telefon",
+      "email": "Email",
+      "roomType": "Xona turi",
+      "floorPreference": "Qavat tanlovi",
+      "proximityPreference": "Joylashuv tanlovi",
+      "any": "Farqi yo'q",
+      "notes": "Izoh (ixtiyoriy)",
+      "submit": "Joylashtirish",
+      "success": "Mehmon joylashtirildi."
+    },
+    "checkout": {
+      "title": "Chiqarish",
+      "minibar": "Minibardan foydalanildi",
+      "lateCheckout": "Kechiktirilgan chiqish",
+      "premiumWifi": "Premium Wi-Fi",
+      "discount": "Chegirma",
+      "submit": "Chiqarishni yakunlash",
+      "subtotal": "Jami",
+      "tax": "Soliq",
+      "total": "Umumiy"
+    },
+    "createUser": {
+      "title": "Yangi foydalanuvchi",
+      "username": "Foydalanuvchi nomi",
+      "fullName": "To'liq ism",
+      "role": "Rol",
+      "password": "Parol",
+      "pickRole": "Rol tanlang",
+      "generate": "Parol yaratish",
+      "submit": "Foydalanuvchi yaratish"
+    },
+    "editUser": {
+      "title": "Foydalanuvchini tahrirlash",
+      "resetPassword": "Parolni o'zgartirish",
+      "resetPasswordHint": "Eski parolni saqlash uchun bo'sh qoldiring. Eng kami 6 ta belgi."
+    },
+    "deleteUser": {
+      "title": "Foydalanuvchini butunlay o'chirish?",
+      "warning": "{{username}} ({{fullName}}) ma'lumotlar bazasidan olib tashlanadi.",
+      "tip": "Audit jurnalini saqlamoqchimisiz? O'rniga Disable tugmasini ishlating.",
+      "submit": "Butunlay o'chirish"
+    },
+    "createOrder": {
+      "title": "Yangi buyurtma",
+      "stay": "Yashash (xona · mehmon)",
+      "items": "Mahsulotlar",
+      "notes": "Izoh (masalan: piyozsiz)",
+      "submit": "Buyurtma berish",
+      "addItem": "Mahsulot qo'shish"
+    },
+    "createMaintenance": {
+      "title": "Yangi texnik so'rov",
+      "room": "Xona",
+      "issue": "Muammo",
+      "urgency": "Shoshilinchlik",
+      "submit": "So'rov yaratish"
+    },
+    "assignCleaner": {
+      "title": "Tozalovchi tayinlash",
+      "room": "{{number}}-xona",
+      "pickCleaner": "Tozalovchini tanlang",
+      "submit": "Tayinlash",
+      "noIdle": "Bo'sh tozalovchilar yo'q."
+    }
+  },
+  "pages": {
+    "dashboard": {
+      "title": "Boshqaruv paneli",
+      "live": "Jonli"
+    },
+    "rooms": {
+      "title": "Xonalar",
+      "newCheckin": "Yangi joylashtirish",
+      "allFloors": "Barcha qavatlar",
+      "allTypes": "Barcha turlar",
+      "allStatuses": "Barcha holatlar",
+      "floor": "Qavat",
+      "perNight": "/ kunlik"
+    },
+    "guests": {
+      "title": "Mehmonlar",
+      "subtitle": "Bizda bo'lib o'tgan barcha mehmonlar. Ism yoki pasport bo'yicha qidiring.",
+      "searchPlaceholder": "Ism / pasport bo'yicha qidirish…",
+      "headers": {
+        "guest": "Mehmon",
+        "passport": "Pasport",
+        "phone": "Telefon",
+        "email": "Email",
+        "stays": "Tashriflar",
+        "status": "Holat",
+        "firstSeen": "Birinchi tashrif"
+      },
+      "inHotel": "Mehmonxonada",
+      "pastGuest": "O'tgan mehmon",
+      "summary": "{{total}} jami · {{active}} hozir mehmonxonada",
+      "empty": "Hali mehmonlar yo'q — birinchi joylashtirishdan keyin paydo bo'ladi.",
+      "noMatch": "\"{{q}}\" bo'yicha mehmon topilmadi."
+    },
+    "housekeeping": {
+      "title": "Tozalash",
+      "cleaners": "Tozalovchilar",
+      "guestRequestsCard": "Planshetlardan kelgan so'rovlar",
+      "guestRequestsHint": "Tozalash + qo'shimchalar (sochiq, yostiq…). Har 10 soniyada yangilanadi.",
+      "openBadge": "{{n}} ochiq",
+      "noTabletRequests": "Hozircha planshetlardan hech narsa kutilmoqda emas.",
+      "columns": {
+        "dirty": "Iflos",
+        "cleaning": "Tozalanmoqda",
+        "clean": "Toza"
+      }
+    },
+    "orders": {
+      "title": "Buyurtmalar",
+      "newOrder": "Yangi buyurtma",
+      "kitchenView": "Oshxona ko'rinishi",
+      "orderHistory": "Buyurtmalar tarixi",
+      "noActive": "Faol buyurtma yo'q. Dam oling!"
+    },
+    "guestRequests": {
+      "title": "Mehmon so'rovlari",
+      "allRooms": "Barcha xonalardan kelgan barcha mehmon so'rovlari.",
+      "roleScope": "Faqat {{types}} — sizning rolingiz uchun filterlangan.",
+      "openFilter": "Ochiq (kutilayotgan + jarayondagi)",
+      "empty": "Bu ko'rinishda so'rovlar yo'q. Planshet navbati bo'sh.",
+      "start": "Boshlash",
+      "fulfill": "Bajarildi"
+    },
+    "maintenance": {
+      "title": "Texnik xizmat",
+      "newRequest": "Yangi so'rov",
+      "technicians": "Texniklar",
+      "recentlyResolved": "Yaqinda hal qilingan",
+      "nothingResolved": "Hali hech narsa hal qilinmagan.",
+      "criticalSection": "Tezkor",
+      "highSection": "Yuqori",
+      "normalSection": "Oddiy",
+      "lowSection": "Past",
+      "markInProgress": "Jarayonda deb belgilash",
+      "markResolved": "Hal qilingan deb belgilash",
+      "room": "Xona",
+      "search": "Xona raqami, muammo yoki izoh bo'yicha qidirish…",
+      "filterAll": "Hammasi",
+      "start": "Boshlash",
+      "resolve": "Hal qildim",
+      "cancel": "So'rovni bekor qilish",
+      "toggleAlerts": "Tezkor signalni o'zgartirish",
+      "alertsOn": "Tezkor signal yoniq — bossangiz o'chadi",
+      "alertsOff": "Tezkor signal o'chiq — bossangiz yonadi",
+      "transitionFailed": "So'rovni yangilab bo'lmadi.",
+      "noOpen": "Pochta bo'sh — barakalla.",
+      "noInProgress": "Hozir aktiv ish yo'q.",
+      "noResolved": "Bugun hech nima hal qilinmadi.",
+      "stats": {
+        "open": "Ochiq",
+        "critical": "Tezkor",
+        "inProgress": "Jarayonda",
+        "avgWait": "O'rtacha kutish",
+        "min": "min"
+      },
+      "columns": {
+        "open": "Ochiq",
+        "inProgress": "Jarayonda",
+        "resolved": "Bugun hal qilingan"
+      },
+      "urgency": {
+        "critical": "Tezkor",
+        "high": "Yuqori",
+        "medium": "Oddiy",
+        "low": "Past"
+      },
+      "detail": {
+        "issue": "Muammo",
+        "notes": "Izohlar",
+        "assignedTo": "Biriktirildi",
+        "unassigned": "Texnik ishni boshlaganda avtomatik biriktiriladi",
+        "timeline": "Vaqt jadvali",
+        "reported": "Xabar berildi",
+        "resolved": "Hal qilindi",
+        "cancelled": "Bekor qilindi",
+        "hours": "soat"
+      },
+      "photos": {
+        "before": "Boshlanishidan oldin (buzilgan holat)",
+        "after": "Bajarilgan ish (tugatilgandan keyin)",
+        "beforeHint": "Ishni boshlashdan oldin rasm yuklang.",
+        "afterHint": "So'rovni hal qilingan deb belgilashdan oldin majburiy.",
+        "add": "Rasm qo'shish",
+        "empty": "Hali rasm yo'q.",
+        "uploaded": "Rasm yuklandi.",
+        "uploadFailed": "Rasm yuklanmadi.",
+        "deleteFailed": "Rasm o'chirilmadi."
+      }
+    },
+    "settings": {
+      "title": "Sozlamalar",
+      "tabs": {
+        "profile": "Profil",
+        "users": "Foydalanuvchilar",
+        "rooms": "Xonalar va tariflar",
+        "menu": "Menyu",
+        "system": "Tizim",
+        "audit": "Audit jurnali",
+        "integrations": "Integratsiyalar"
+      },
+      "rooms": {
+        "title": "Xonalar va tariflar",
+        "summary": "{{n}} ta xona · o'rtacha ${{rate}} / kecha",
+        "allTypes": "Barcha turlar",
+        "bulkAction": "Ommaviy tarif",
+        "add": "Xona qo'shish",
+        "addTitle": "Yangi xona",
+        "editTitle": "Xonani tahrirlash",
+        "deleteTitle": "Xonani o'chirish",
+        "deleteHint": "#{{number}} xonasi butunlay o'chirilsinmi? Agar bu xonada oldingi yashashlar bo'lsa, tizim ruxsat bermaydi — uni out_of_service ga o'tkazing.",
+        "empty": "Hali xonalar yo'q. Birinchisini qo'shish uchun \"Xona qo'shish\" tugmasini bosing.",
+        "noMatch": "Filtrga mos xona topilmadi.",
+        "number": "Xona raqami",
+        "floor": "Qavat",
+        "type": "Turi",
+        "proximity": "Joylashuv",
+        "rate": "Tarif / kecha",
+        "status": "Holati",
+        "actions": "Amallar",
+        "created": "Xona qo'shildi",
+        "updated": "Saqlandi",
+        "deleted": "O'chirildi",
+        "createFailed": "Xona qo'shilmadi",
+        "updateFailed": "Saqlash imkonsiz",
+        "deleteFailed": "O'chirib bo'lmadi",
+        "errNumber": "Raqam musbat butun son bo'lishi kerak",
+        "errFloor": "Qavat 0 yoki undan katta bo'lishi kerak",
+        "errRate": "Tarif musbat son bo'lishi kerak",
+        "bulkTitle": "Ommaviy tarif o'zgarishi",
+        "bulkHint": "Foiz yoki belgilangan miqdorni har bir xonaga (yoki bitta turdagi xonalarga) qo'llang.",
+        "bulkMode": "Rejim",
+        "bulkType": "Qo'llaniladi",
+        "modePercent": "Foiz (%)",
+        "modeAbsolute": "Aniq miqdor (USD)",
+        "bulkValPercent": "% o'zgarish (masalan 10 = +10%, -5 = -5%)",
+        "bulkValAbs": "USD o'zgarish (masalan 25 yoki -10)",
+        "bulkApply": "Qo'llash",
+        "bulkValueErr": "Noldan farqli son kiriting",
+        "bulkDone": "{{n}} ta xona yangilandi",
+        "bulkFailed": "Ommaviy o'zgarish qo'llanilmadi"
+      },
+      "integrations": {
+        "loading": "Yuklanmoqda…",
+        "save": "Saqlash",
+        "tg": {
+          "title": "Telegram bot",
+          "configured": "sozlangan",
+          "enabled": "Telegram bildirishnomalarini yoqish",
+          "botToken": "Bot tokeni",
+          "botTokenHint": "Tokenni @BotFather'dan oling. Joriy qiymat hech qachon qaytarib ko'rsatilmaydi — almashtirish uchun yangi token kiriting.",
+          "chatId": "Standart chat ID",
+          "chatIdHint": "Guruh chat ID (-100… bilan boshlanadi). Avval botni guruhga qo'shing.",
+          "testChatId": "Test xabar (ixtiyoriy)",
+          "testChatPlaceholder": "Standart chat ID ishlatiladi",
+          "test": "Test",
+          "saveFirst": "Avval tokenni saqlang",
+          "saved": "Telegram saqlandi",
+          "saveFailed": "Telegram konfiguratsiyasini saqlab bo'lmadi",
+          "testOk": "Yuborildi ✓ chat: {{chat}}",
+          "testFailed": "Test xabar yuborilmadi"
+        },
+        "smtp": {
+          "title": "Email (SMTP)",
+          "configured": "sozlangan",
+          "enabled": "Chiqayotgan email'ni yoqish",
+          "host": "SMTP server",
+          "port": "Port",
+          "useTls": "STARTTLS ishlatish (tavsiya etiladi)",
+          "username": "Foydalanuvchi",
+          "password": "Parol",
+          "fromAddress": "Yuboruvchi manzil",
+          "testTo": "Test yuborish:",
+          "test": "Test",
+          "saved": "SMTP saqlandi",
+          "saveFailed": "SMTP konfiguratsiyasini saqlab bo'lmadi",
+          "testOk": "Yuborildi ✓ {{to}}'ga",
+          "testFailed": "Test email yuborilmadi"
+        },
+        "apiTokens": {
+          "title": "API tokenlar",
+          "hint": "API tokenlar tashqi tizimlardan (mobil ilovalar, integratsiyalar) keladigan so'rovlarni autentifikatsiya qiladi. Token faqat yaratilishida ko'rsatiladi — uni xavfsiz saqlang."
+        },
+        "usage": {
+          "title": "API tokenlardan qanday foydalanish",
+          "headerTitle": "Authorization header",
+          "sampleTitle": "Namuna so'rov",
+          "replaceHint": "\"{{placeholder}}\" o'rniga Add tugmasidan keyin ko'rsatilgan haqiqiy tokenni qo'ying.",
+          "scopesTitle": "Har bir scope nimaga ruxsat beradi",
+          "scopeCol": "Scope",
+          "canDoCol": "Ruxsat etilgan amallar",
+          "examplesCol": "Misol endpointlar",
+          "copy": "Nusxa",
+          "copied": "Nusxalandi",
+          "copyFailed": "Clipboard'ga ruxsat yo'q",
+          "scopes": {
+            "read": "Faqat o'qish — barcha GET endpointlar (xonalar, buyurtmalar, mehmonlar, audit jurnali va h.k.).",
+            "write": "O'qish + yaratish/yangilash — check-in, buyurtmalar, ta'mirlash. Foydalanuvchi yoki sozlamalarga tegmaydi.",
+            "admin": "To'liq kirish — admin foydalanuvchi bilan bir xil, jumladan users, settings, backup."
+          },
+          "tipShownOnce": "Faqat bir marta",
+          "tipShownOnceText": "To'liq token faqat yaratilgandan keyin ko'rsatiladi. Yo'qotsangiz — revoke qilib yangisini yarating, eski tokenni qaytarib bo'lmaydi.",
+          "tipExpiry": "Muddat belgilang",
+          "tipExpiryText": "90 kun yoki kamroq tavsiya etiladi. Muddati o'tgan tokenlar ro'yxatda \"expired\" statusi bilan qoladi, ularni qayta yaratish oson.",
+          "tipLastUsed": "Oxirgi ishlatilgan",
+          "tipLastUsedText": "Har bir autentifikatsiyalangan so'rovda \"Last used\" ustuni yangilanadi — ishlatilmagan tokenlarni topib tozalash uchun foydali."
+        }
+      },
+      "system": {
+        "save": "O'zgarishlarni saqlash",
+        "saved": "Sozlamalar saqlandi.",
+        "saveFailed": "Sozlamalarni saqlab bo'lmadi.",
+        "noChanges": "Saqlash uchun o'zgarish yo'q.",
+        "loading": "Yuklanmoqda…",
+        "backupNow": "Hozir zaxiralash",
+        "backupOk": "Zaxira nusxa yuklab olindi: {{filename}}",
+        "backupFail": "Zaxiralash muvaffaqiyatsiz",
+        "lastBackup": "Oxirgi zaxira: {{when}}",
+        "never": "Hech qachon",
+        "notifTest": "Bildirishnomani sinash",
+        "notifTestSent": "Test ovoz va push yuborildi.",
+        "notifTestBody": "Agar buni o'qiyotgan bo'lsangiz, push bildirishnomalar ishlayapti.",
+        "notifTestFail": "Desktop bildirishnomasi ko'rsatilmadi.",
+        "notifBlocked": "Ovoz chiqdi, lekin brauzer desktop bildirishnomalarni blokladi. Sayt sozlamalarida ruxsat bering.",
+        "notifNoApi": "Bu brauzer desktop bildirishnomalarni qo'llab-quvvatlamaydi.",
+        "sections": {
+          "general": "Umumiy",
+          "billing": "Hisob-kitob",
+          "times": "Standart vaqtlar",
+          "wifi": "Wi-Fi (mehmon planshetlarida ko'rinadi)",
+          "notifications": "Bildirishnomalar",
+          "backup": "Baza zaxirasi"
+        },
+        "fields": {
+          "hotelName": "Mehmonxona nomi",
+          "address": "Manzil",
+          "phone": "Aloqa telefoni",
+          "timezone": "Vaqt zonasi",
+          "taxRate": "Soliq stavkasi (masalan 0.12 = 12%)",
+          "lateFee": "Kech check-out jarimasi (kechalik tarifning ulushi)",
+          "currency": "Valyuta",
+          "checkInTime": "Standart check-in vaqti",
+          "checkOutTime": "Standart check-out vaqti",
+          "wifiSsid": "Wi-Fi SSID",
+          "wifiPassword": "Wi-Fi paroli",
+          "soundKitchen": "Yangi oshxona buyurtmasiga ovoz",
+          "browserPush": "Brauzer push bildirishnomalari",
+          "emailCritical": "Muhim xabarlar uchun email",
+          "backupAutoEnabled": "Zaxiralarni jadval bo'yicha bajarish",
+          "backupSchedule": "Zaxira jadvali (cron)"
+        },
+        "hints": {
+          "timezoneHint": "masalan Asia/Tashkent",
+          "taxRateHint": "Check-out paytida qo'llaniladi. 60s keshlanadi.",
+          "currencyHint": "UZS / USD / EUR",
+          "emailCriticalHint": "Xona out-of-service / tizim xatolari shu yerga yuboriladi.",
+          "backupScheduleHint": "Cron ifodasi — masalan \"0 3 * * *\" har kuni 03:00 da ishlaydi."
+        }
+      },
+      "menu": {
+        "title": "Menyu",
+        "summary": "{{active}} ta faol · jami {{total}}",
+        "search": "Nomi yoki kategoriya bo'yicha qidirish",
+        "addItem": "Taom qo'shish",
+        "addTitle": "Yangi taom qo'shish",
+        "editTitle": "Taomni tahrirlash",
+        "deleteTitle": "Taomni o'chirish",
+        "deleteHint": "\"{{name}}\" butunlay o'chirilsinmi? Agar bu taom oldingi buyurtmalarda bo'lsa, tizim ruxsat bermaydi — uni yashirish kerak.",
+        "empty": "Hali taomlar yo'q. Birinchi taomni qo'shish uchun \"Taom qo'shish\" tugmasini bosing.",
+        "noMatch": "Qidiruv natijasi topilmadi.",
+        "name": "Nomi",
+        "category": "Kategoriya",
+        "price": "Narxi (USD)",
+        "imageUrl": "Rasm URL'i (ixtiyoriy)",
+        "description": "Tavsifi (ixtiyoriy)",
+        "availableLabel": "Mehmon menyusida ko'rinsin",
+        "hidden": "Yashirin",
+        "hide": "Menyudan yashirish",
+        "show": "Menyuda ko'rsatish",
+        "created": "Taom qo'shildi",
+        "updated": "Saqlandi",
+        "deleted": "O'chirildi",
+        "createFailed": "Taom qo'shilmadi",
+        "updateFailed": "Saqlash imkonsiz",
+        "deleteFailed": "O'chirib bo'lmadi",
+        "errNameShort": "Nom juda qisqa",
+        "errCatShort": "Kategoriya juda qisqa",
+        "errPrice": "Narx musbat son bo'lishi kerak"
+      }
+    }
+  },
+  "status": {
+    "room": {
+      "available": "Bo'sh",
+      "occupied": "Band",
+      "dirty": "Iflos",
+      "cleaning": "Tozalanmoqda",
+      "maintenance": "Ta'mirlash",
+      "out_of_service": "Ishlamayapti"
+    },
+    "order": {
+      "pending": "Kutilmoqda",
+      "received": "Qabul qilindi",
+      "preparing": "Tayyorlanmoqda",
+      "delivering": "Yo'lda",
+      "delivered": "Yetkazildi",
+      "cancelled": "Bekor qilindi"
+    },
+    "urgency": {
+      "low": "Past",
+      "medium": "O'rta",
+      "high": "Yuqori",
+      "critical": "Tezkor"
+    },
+    "cleaningRemainingSuffix": "qoldi",
+    "cleaningFinishing": "Yakunlanmoqda…",
+    "cleaningCountdownTooltip": "Boshlangandan 1 soat o'tgach avtomatik yakunlanadi"
+  },
+  "call": {
+    "popoverLabel": "Kiruvchi qo'ng'iroq",
+    "incoming": "Kiruvchi qo'ng'iroq",
+    "roomCalling": "{{room}}-xona",
+    "answer": "Javob berish",
+    "decline": "Rad etish",
+    "connecting": "Ulanmoqda…",
+    "inCall": "Qo'ng'iroqda",
+    "hangup": "Tugatish"
+  },
+  "notifications": {
+    "openLabel": "Bildirishnomalarni ochish",
+    "panelLabel": "Bildirishnomalar",
+    "title": "Bildirishnomalar",
+    "recent": "Oxirgi {{n}} ta",
+    "empty": "Hozircha hech narsa yo'q — voqealar real vaqtda shu yerda paydo bo'ladi.",
+    "markRead": "Hammasini o'qilgan deb belgilash",
+    "markedRead": "{{n}} ta bildirishnoma o'qilgan deb belgilandi",
+    "dismiss": "O'chirish",
+    "clearAll": "Hammasini tozalash",
+    "viewAudit": "Audit jurnalini ochish"
+  },
+  "audit": {
+    "title": "Audit jurnali",
+    "filter": "Voqea nomi bo'yicha filtr…",
+    "exportCsv": "CSV eksport",
+    "totalSummary": "Jami {{total}} — sahifa {{page}}/{{pages}}",
+    "loading": "Yuklanmoqda…",
+    "noEntries": "Yozuvlar yo'q.",
+    "showPayload": "Xom payload'ni ko'rsatish",
+    "hidePayload": "Xom payload'ni yashirish",
+    "columns": {
+      "when": "Vaqt",
+      "event": "Voqea",
+      "what": "Nima sodir bo'ldi",
+      "actor": "Kim",
+      "details": "Tafsilotlar"
+    },
+    "prev": "Oldingi",
+    "next": "Keyingi",
+    "events": {
+      "guest": {
+        "checked_in": "{{guest}} mehmon {{room}}-xonaga joylashtirildi",
+        "checked_out": "{{guest}} mehmon chiqib ketdi (hisob-faktura {{invoice}})"
+      },
+      "room": {
+        "status_changed": "{{room}}-xona: {{from}} → {{to}}",
+        "cleaning_started": "{{room}}-xona tozalashi {{cleaner}} tomonidan boshlandi",
+        "cleaned": "{{room}}-xona toza deb belgilandi"
+      },
+      "order": {
+        "received": "{{room}}-xona buyurtma berdi — {{count}} ta mahsulot, jami ${{total}}",
+        "status_changed": "#{{order}} buyurtma: {{from}} → {{to}}",
+        "delivered": "#{{order}} buyurtma yetkazildi, jami ${{total}}"
+      },
+      "maintenance": {
+        "requested": "{{room}}-xona uchun ta'mirlash so'rovi: {{issue}} ({{urgency}})",
+        "assigned": "#{{request}} ta'mirlash {{technician}} ustaga biriktirildi",
+        "resolved": "#{{request}} ta'mirlash {{minutes}} daqiqada hal qilindi"
+      },
+      "service": {
+        "requested": "{{room}}-xonadan {{type}} xizmati so'raldi"
+      }
+    }
+  },
+  "login": {
+    "title": "HotelOS",
+    "subtitle": "Operatsion konsolga kirish",
+    "welcomeBack": "Xush kelibsiz",
+    "heroTitle": "Mehmonxonangizni bitta ekrandan boshqaring.",
+    "heroSubtitle": "Xonalar, buyurtmalar, tozalash va ta'mirlash — har smen, har signal, real vaqtda.",
+    "heroSecurity": "Shifrlangan ulanish · audit jurnalida",
+    "username": "Foydalanuvchi nomi",
+    "password": "Parol",
+    "showPassword": "Parolni ko'rsatish",
+    "hidePassword": "Parolni yashirish",
+    "demoLabel": "Demo hisob",
+    "signIn": "Kirish",
+    "invalid": "Foydalanuvchi nomi yoki parol noto'g'ri",
+    "accessDenied": "Ruxsat berilmagan — sizning rolingiz bu sahifani ocha olmaydi."
+  }
+}

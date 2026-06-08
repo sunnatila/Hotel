@@ -1,0 +1,16 @@
+# Grafana dashboard provisioning.
+# Mounted at /etc/grafana/provisioning/dashboards/dashboards.yml — Grafana
+# loads every JSON file under /var/lib/grafana/dashboards on startup.
+
+apiVersion: 1
+
+providers:
+  - name: hotelos
+    orgId: 1
+    folder: HotelOS
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 30
+    allowUiUpdates: true
+    options:
+      path: /var/lib/grafana/dashboards

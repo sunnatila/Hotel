@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply font-body text-white antialiased;
+    -webkit-tap-highlight-color: transparent;
+
+    /* Luxury dark backdrop — deep navy with resort photo */
+    background-color: #07080f;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(7, 8, 15, 0.55) 0%,
+        rgba(7, 8, 15, 0.72) 55%,
+        rgba(7, 8, 15, 0.92) 100%
+      ),
+      url("https://images.unsplash.com/photo-1561501900-3701fa6a0864?auto=format&fit=crop&w=1920&q=80");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Dark glass cards — reset text-shadow for legibility */
+  .card-glass,
+  .card-glass * {
+    text-shadow: none;
+  }
+
+  /* Min tap target */
+  button,
+  [role="button"] {
+    min-height: 44px;
+  }
+}
+
+@layer utilities {
+  .h-display {
+    @apply font-display tracking-tight;
+  }
+
+  /* Premium dark glass card */
+  .card-glass {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  /* Deeper glass for persistent bars */
+  .bar-glass {
+    background: rgba(7, 8, 15, 0.70);
+    backdrop-filter: blur(20px) saturate(160%);
+    border-color: rgba(255, 255, 255, 0.07);
+  }
+
+  /* Gold glow for primary CTA */
+  .glow-gold {
+    box-shadow: 0 0 18px rgba(212, 165, 116, 0.40);
+  }
+
+  .live-dot {
+    animation: live-dot 1.6s ease-in-out infinite;
+  }
+  @keyframes live-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.4; transform: scale(0.85); }
+  }
+}

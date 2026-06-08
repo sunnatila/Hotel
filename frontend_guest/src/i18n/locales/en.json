@@ -1,0 +1,146 @@
+{
+  "common": {
+    "back": "Back",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "loading": "Loading…",
+    "currency": "UZS"
+  },
+  "nav": {
+    "home": "Home",
+    "menu": "Menu",
+    "cart": "Cart",
+    "orders": "Orders",
+    "services": "Services",
+    "info": "Info"
+  },
+  "orders": {
+    "title": "My Orders",
+    "empty": "You haven't ordered anything yet.",
+    "browseMenu": "Browse Menu",
+    "items": "{{count}} item",
+    "items_plural": "{{count}} items",
+    "placedAt": "Placed at",
+    "viewDetails": "View details"
+  },
+  "welcome": {
+    "greeting": "Welcome, {{name}}",
+    "noStay": "Please check in at reception",
+    "orderFood": "Order Food",
+    "hotelServices": "Hotel Services",
+    "information": "Information",
+    "checkout": "Request Check-out",
+    "settings": "Settings",
+    "callReception": "Call Reception"
+  },
+  "menu": {
+    "title": "Menu",
+    "locked": "Menu is unavailable",
+    "lockedHint": "Room {{room}} is not booked. Please check in at reception to place orders.",
+    "lockedAction": "Back to welcome",
+    "search": "Search menu…",
+    "categories": {
+      "all": "All",
+      "drinks": "Drinks",
+      "food": "Food",
+      "snacks": "Snacks",
+      "alcohol": "Alcohol"
+    },
+    "addToCart": "Add",
+    "viewCart": "View Cart",
+    "empty": "No items found"
+  },
+  "cart": {
+    "title": "Your Order",
+    "empty": "Your cart is empty",
+    "notes": "Special instructions (e.g., no onions)",
+    "subtotal": "Subtotal",
+    "placeOrder": "Place Order",
+    "remove": "Remove",
+    "browseMenu": "Browse Menu"
+  },
+  "order": {
+    "title": "Order Status",
+    "summary": "Order summary",
+    "received": "Received",
+    "preparing": "Preparing",
+    "onTheWay": "On the way",
+    "delivered": "Delivered",
+    "estimate": "Est. 15–20 min",
+    "cancel": "Cancel Order",
+    "rate": "Rate your experience",
+    "deliveredTitle": "Enjoy your order!",
+    "deliveredHint": "Your meal has arrived. Charges are added to your room bill.",
+    "ratePrompt": "How was it?",
+    "rateOptional": "Add a comment (optional)",
+    "rateSubmit": "Submit feedback",
+    "rateThanks": "Thanks for your feedback!",
+    "orderAgain": "Order again",
+    "done": "Done"
+  },
+  "services": {
+    "title": "Hotel Services",
+    "callReception": "Call Reception",
+    "callNow": "Call now (voice)",
+    "callRinging": "Ringing reception…",
+    "callConnecting": "Connecting…",
+    "callInProgress": "Connected — speak freely",
+    "callHangup": "Hang up",
+    "callEnded": "Call ended.",
+    "callOrDial": "Or dial directly",
+    "callOrLater": "Or send a message",
+    "callReceptionHint": "Tap the number to ring the front desk directly.",
+    "callReceptionOr": "Or — send a message to reception:",
+    "callReceptionPlaceholder": "Type your message…",
+    "callReceptionRequest": "Send message",
+    "housekeeping": "Request Housekeeping",
+    "problem": "Report a Problem",
+    "wakeup": "Wake-up Call",
+    "extras": "Extra Towels / Pillows",
+    "taxi": "Request a Taxi",
+    "submitted": "Request submitted",
+    "comingSoon": "Coming soon"
+  },
+  "info": {
+    "title": "Hotel Information",
+    "wifi": "Wi-Fi",
+    "wifiSsid": "Network",
+    "wifiPassword": "Password",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "hours": "Hours",
+    "phone": "Phone Directory",
+    "map": "Hotel Map",
+    "checkoutInfo": "Check-out",
+    "checkoutTime": "Check-out by 12:00. To extend, ask reception."
+  },
+  "checkoutRequest": {
+    "title": "Request Check-out",
+    "explain": "We'll notify reception to come collect your keys.",
+    "estimate": "Estimated bill",
+    "request": "Request Check-out",
+    "submitted": "Reception has been notified. Thank you for staying with us!"
+  },
+  "waiting": {
+    "hotel": "GRANDSTAY HOTEL",
+    "title": "Welcome",
+    "subtitle": "Room {{room}} is not currently booked",
+    "instructions": "Please complete check-in at the reception desk to access in-room services.",
+    "ready": "Your room key & tablet will activate as soon as your stay is confirmed.",
+    "missingTitle": "Tablet needs re-pairing",
+    "missingHint": "This tablet was linked to a room that no longer exists. Please tap the gear icon and re-pair with the front desk."
+  },
+  "setup": {
+    "title": "Tablet Setup",
+    "subtitle": "This tablet hasn't been linked to a room yet. A receptionist will enter these details.",
+    "roomNumber": "Room Number",
+    "deviceToken": "Device Token",
+    "tokenHint": "Generate in Staff App → Settings → Integrations",
+    "bind": "Link to Room",
+    "errorMissing": "Both fields are required",
+    "errorInvalidRoom": "Room not found",
+    "errorInvalidToken": "Token rejected by server",
+    "edit": "Change room"
+  }
+}

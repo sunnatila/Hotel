@@ -1,0 +1,274 @@
+# =============================================================================
+# HotelOS — GitLab CI/CD pipeline
+# -----------------------------------------------------------------------------
+# Stages run sequentially: lint → test → build → e2e → deploy.
+# Each stage's jobs run in parallel via `parallel: matrix` where applicable.
+#
+# Trigger rules:
+#   • Merge requests  → lint, test, e2e
+#   • main branch     → lint, test, build, e2e, pages
+#   • Git tags        → build
+#
+# Secrets are configured in Settings → CI/CD → Variables (see SECRETS.md).
+# =============================================================================
+
+stages:
+  - lint
+  - test
+  - build
+  - e2e
+  - deploy
+
+# ---------------------------------------------------------------------------
+# Global defaults — individual jobs override `image` as needed.
+# ---------------------------------------------------------------------------
+default:
+  image: python:3.12-slim
+  before_script:
+    - pip install --upgrade pip
+
+variables:
+  # Database / broker defaults shared across stages — production overrides via
+  # protected/masked CI variables.
+  POSTGRES_DB: hotelos_test
+  POSTGRES_USER: postgres
+  POSTGRES_PASSWORD: postgres
+  RABBITMQ_DEFAULT_USER: guest
+  RABBITMQ_DEFAULT_PASS: guest
+  REDIS_URL: "redis://redis:6379/0"
+  # Speed up pip/npm by caching their wheel & module caches under the project dir
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  npm_config_cache: "$CI_PROJECT_DIR/.cache/npm"
+
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - .cache/pip
+    - .cache/npm
+    - "**/node_modules"
+
+# Run only on merge requests or on direct pushes to the default branch / tags.
+# Skipping branch pushes prevents double pipelines for the same MR commit.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_TAG
+
+# =============================================================================
+# LINT
+# =============================================================================
+
+backend-lint:
+  stage: lint
+  image: python:3.12-slim
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes: ["backend/**/*"]
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      changes: ["backend/**/*"]
+  script:
+    - pip install ruff black mypy
+    - ruff check backend/
+    - black --check backend/
+    - mypy backend/ --ignore-missing-imports
+
+frontend-lint:
+  stage: lint
+  image: node:20-alpine
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes: ["frontend/**/*", "frontend-guest/**/*"]
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      changes: ["frontend/**/*", "frontend-guest/**/*"]
+  before_script:
+    - apk add --no-cache git
+  script:
+    - cd frontend && npm ci && npm run lint && npx tsc --noEmit
+    - cd ../frontend-guest && npm ci && npm run lint && npx tsc --noEmit
+
+# =============================================================================
+# TEST — backend per-service matrix, frontend per-app matrix
+# =============================================================================
+
+backend-test:
+  stage: test
+  image: python:3.12-slim
+  services:
+    - name: postgres:16-alpine
+      alias: postgres
+    - name: redis:7-alpine
+      alias: redis
+    - name: rabbitmq:3.13-alpine
+      alias: rabbitmq
+  variables:
+    DATABASE_URL: "postgresql+asyncpg://postgres:postgres@postgres:5432/hotelos_test"
+    REDIS_URL: "redis://redis:6379/0"
+    RABBITMQ_URL: "amqp://guest:guest@rabbitmq:5672/"
+  parallel:
+    matrix:
+      - SERVICE: [reception, housekeeping, room_service, maintenance, auth, ws_gateway]
+  before_script:
+    - apt-get update && apt-get install -y --no-install-recommends libpq-dev gcc
+    - pip install --upgrade pip
+    - pip install -e backend/shared
+  script:
+    - cd "backend/$SERVICE"
+    # Install the service together with its test dependencies (pytest,
+    # pytest-asyncio, pytest-cov, httpx) — plain `pip install -e .` omits them.
+    - pip install -e ".[dev]"
+    # The whole schema is one shared Alembic history; migrate the test database
+    # (from the shared package) so the fixtures have tables to seed against.
+    - (cd "$CI_PROJECT_DIR/backend/shared" && alembic upgrade head)
+    - pytest --cov=app --cov-report=xml --cov-report=term --junitxml=report.xml
+  coverage: '/^TOTAL.*\s+(\d+\%)$/'
+  artifacts:
+    when: always
+    reports:
+      junit: backend/$SERVICE/report.xml
+      coverage_report:
+        coverage_format: cobertura
+        path: backend/$SERVICE/coverage.xml
+    paths:
+      - backend/$SERVICE/coverage.xml
+    expire_in: 1 week
+
+frontend-test:
+  stage: test
+  image: node:20-alpine
+  parallel:
+    matrix:
+      - APP: [frontend, frontend-guest]
+  before_script:
+    - apk add --no-cache git
+  script:
+    - cd $APP
+    - npm ci
+    - npm run test -- --coverage --reporter=junit --outputFile=report.xml
+  artifacts:
+    when: always
+    reports:
+      junit: $APP/report.xml
+    expire_in: 1 week
+
+# =============================================================================
+# BUILD — push images to the GitLab Container Registry.
+# Only runs on the default branch and on tags; MR pipelines skip building.
+# =============================================================================
+
+.docker_build:
+  image: docker:24-cli
+  services:
+    - docker:24-dind
+  variables:
+    DOCKER_TLS_CERTDIR: "/certs"
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+
+build-backend:
+  extends: .docker_build
+  stage: build
+  parallel:
+    matrix:
+      - SERVICE: [reception, housekeeping, room_service, maintenance, auth, ws_gateway]
+  script:
+    # Each backend Dockerfile copies the sibling `shared` package, so the build
+    # context must be ./backend with the service Dockerfile selected via -f.
+    - docker build
+        -t "$CI_REGISTRY_IMAGE/$SERVICE:$CI_COMMIT_SHA"
+        -t "$CI_REGISTRY_IMAGE/$SERVICE:latest"
+        -f "backend/$SERVICE/Dockerfile"
+        backend
+    - docker push "$CI_REGISTRY_IMAGE/$SERVICE:$CI_COMMIT_SHA"
+    - docker push "$CI_REGISTRY_IMAGE/$SERVICE:latest"
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_TAG
+
+build-frontend:
+  extends: .docker_build
+  stage: build
+  parallel:
+    matrix:
+      - APP: [frontend, frontend-guest]
+  script:
+    - docker build
+        -t "$CI_REGISTRY_IMAGE/$APP:$CI_COMMIT_SHA"
+        -t "$CI_REGISTRY_IMAGE/$APP:latest"
+        "$APP"
+    - docker push "$CI_REGISTRY_IMAGE/$APP:$CI_COMMIT_SHA"
+    - docker push "$CI_REGISTRY_IMAGE/$APP:latest"
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_TAG
+
+# =============================================================================
+# E2E — spin up the full stack in dind, seed it, run pytest scenarios.
+# =============================================================================
+
+e2e-tests:
+  stage: e2e
+  image: docker:24-cli
+  services:
+    - docker:24-dind
+  variables:
+    DOCKER_TLS_CERTDIR: "/certs"
+  before_script:
+    - apk add --no-cache docker-cli-compose
+  script:
+    # Validate the compose file parses before doing any heavy work.
+    - docker compose config > compose-config.log 2>&1 || { cat compose-config.log; exit 1; }
+    # Build all images and start the full stack. The one-shot init containers
+    # (migrate, minio-init) exit 0, which makes `--wait` abort, so we bring the
+    # stack up without it; readiness is handled by the seed step's depends_on
+    # and the e2e suite's own login retry.
+    - docker compose up -d --build > compose-up.log 2>&1 || { echo "=== compose up failed ==="; cat compose-up.log; exit 1; }
+    - docker compose ps -a > compose-ps.log 2>&1 || true
+    # Seed demo data (waits on migrate + postgres + reception via depends_on).
+    - docker compose --profile tools run --rm seed --reset > seed.log 2>&1 || { echo "=== seed failed ==="; cat seed.log; exit 1; }
+    # Run the e2e suite from inside the network so the `nginx` host resolves.
+    # dind bind-mounts don't reach the job filesystem, so copy the report out.
+    - docker build -t hotelos-e2e backend/e2e > e2e-build.log 2>&1 || { cat e2e-build.log; exit 1; }
+    - mkdir -p reports
+    - >
+      docker run --name e2e-run --network hotelos-net
+      -e API_BASE=http://nginx/api hotelos-e2e > e2e.log 2>&1;
+      E2E_RC=$?;
+      docker cp e2e-run:/reports/report.html reports/report.html 2>/dev/null || true;
+      docker rm -f e2e-run > /dev/null 2>&1 || true;
+      cat e2e.log;
+      [ "$E2E_RC" -eq 0 ]
+  after_script:
+    - docker compose logs > docker-logs.txt 2>&1 || true
+    - docker compose down -v || true
+  artifacts:
+    when: always
+    paths:
+      - compose-config.log
+      - compose-up.log
+      - compose-ps.log
+      - seed.log
+      - e2e-build.log
+      - e2e.log
+      - reports/report.html
+      - docker-logs.txt
+    expire_in: 1 week
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# =============================================================================
+# GITLAB PAGES — build and publish MkDocs docs from /docs to /public.
+# =============================================================================
+
+pages:
+  stage: deploy
+  image: python:3.12-slim
+  script:
+    - pip install mkdocs mkdocs-material
+    - mkdocs build -d public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

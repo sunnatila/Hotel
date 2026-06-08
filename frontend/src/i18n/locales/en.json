@@ -1,0 +1,573 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "rooms": "Rooms",
+    "guests": "Guests",
+    "housekeeping": "Housekeeping",
+    "orders": "Orders",
+    "guestRequests": "Guest Requests",
+    "maintenance": "Maintenance",
+    "settings": "Settings"
+  },
+  "header": {
+    "search": "Search…",
+    "signOut": "Sign out",
+    "openNav": "Open navigation",
+    "collapseNav": "Collapse sidebar",
+    "notifications": "Notifications"
+  },
+  "common": {
+    "save": "Save",
+    "saveChanges": "Save changes",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "remove": "Remove",
+    "edit": "Edit",
+    "add": "Add",
+    "new": "New",
+    "back": "Back",
+    "loading": "Loading…",
+    "refresh": "Refresh",
+    "search": "Search",
+    "confirm": "Confirm",
+    "submit": "Submit",
+    "start": "Start",
+    "fulfill": "Fulfill",
+    "done": "Done",
+    "yes": "Yes",
+    "no": "No",
+    "ok": "OK",
+    "actions": "Actions",
+    "all": "All",
+    "total": "total",
+    "open": "Open",
+    "closed": "Closed",
+    "active": "Active",
+    "disabled": "Disabled",
+    "enable": "Enable",
+    "disable": "Disable",
+    "pending": "Pending",
+    "inProgress": "In progress",
+    "fulfilled": "Fulfilled",
+    "cancelled": "Cancelled",
+    "today": "Today",
+    "thisWeek": "Last 7 days",
+    "thisMonth": "Last 30 days",
+    "allTime": "All time",
+    "deleting": "Deleting…",
+    "saving": "Saving…",
+    "creating": "Creating…",
+    "nothingToChange": "Nothing to change.",
+    "areYouSure": "Are you sure?",
+    "cannotUndo": "This action cannot be undone.",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "dialogs": {
+    "checkin": {
+      "title": "New Check-in",
+      "guestName": "Full name",
+      "passport": "Passport",
+      "phone": "Phone",
+      "email": "Email",
+      "roomType": "Room type",
+      "floorPreference": "Floor preference",
+      "proximityPreference": "Proximity preference",
+      "any": "Any",
+      "notes": "Notes (optional)",
+      "submit": "Check in",
+      "success": "Guest checked in."
+    },
+    "checkout": {
+      "title": "Check-out",
+      "minibar": "Minibar used",
+      "lateCheckout": "Late check-out",
+      "premiumWifi": "Premium Wi-Fi",
+      "discount": "Discount",
+      "submit": "Complete check-out",
+      "subtotal": "Subtotal",
+      "tax": "Tax",
+      "total": "Total"
+    },
+    "createUser": {
+      "title": "New user",
+      "username": "Username",
+      "fullName": "Full name",
+      "role": "Role",
+      "password": "Password",
+      "pickRole": "Pick a role",
+      "generate": "Generate password",
+      "submit": "Create user"
+    },
+    "editUser": {
+      "title": "Edit user",
+      "resetPassword": "Reset password",
+      "resetPasswordHint": "Leave blank to keep current password. Min 6 chars."
+    },
+    "deleteUser": {
+      "title": "Delete user permanently?",
+      "warning": "{{username}} ({{fullName}}) will be removed from the database.",
+      "tip": "Prefer to keep the audit trail intact? Use Disable instead.",
+      "submit": "Delete permanently"
+    },
+    "createOrder": {
+      "title": "New order",
+      "stay": "Stay (room · guest)",
+      "items": "Items",
+      "notes": "Notes (e.g. no onions)",
+      "submit": "Place order",
+      "addItem": "Add item"
+    },
+    "createMaintenance": {
+      "title": "New maintenance request",
+      "room": "Room",
+      "issue": "Issue",
+      "urgency": "Urgency",
+      "submit": "Create request"
+    },
+    "assignCleaner": {
+      "title": "Assign cleaner",
+      "room": "Room {{number}}",
+      "pickCleaner": "Pick a cleaner",
+      "submit": "Assign",
+      "noIdle": "No idle cleaners available."
+    }
+  },
+  "pages": {
+    "dashboard": {
+      "title": "Dashboard",
+      "live": "Live"
+    },
+    "rooms": {
+      "title": "Rooms",
+      "newCheckin": "New Check-in",
+      "allFloors": "All floors",
+      "allTypes": "All types",
+      "allStatuses": "All statuses",
+      "floor": "Floor",
+      "perNight": "/ night"
+    },
+    "guests": {
+      "title": "Guests",
+      "subtitle": "Everyone who has ever checked in. Search by name or passport.",
+      "searchPlaceholder": "Search name / passport…",
+      "headers": {
+        "guest": "Guest",
+        "passport": "Passport",
+        "phone": "Phone",
+        "email": "Email",
+        "stays": "Stays",
+        "status": "Status",
+        "firstSeen": "First seen"
+      },
+      "inHotel": "In hotel",
+      "pastGuest": "Past guest",
+      "summary": "{{total}} total · {{active}} currently in the hotel",
+      "empty": "No guests yet — they appear here after the first check-in.",
+      "noMatch": "No guest matches \"{{q}}\"."
+    },
+    "housekeeping": {
+      "title": "Housekeeping",
+      "cleaners": "Cleaners",
+      "guestRequestsCard": "Guest requests from tablets",
+      "guestRequestsHint": "Cleaning + extras (towels, pillows…). Updated every 10s.",
+      "openBadge": "{{n}} open",
+      "noTabletRequests": "Nothing pending from the tablets right now.",
+      "columns": {
+        "dirty": "Dirty",
+        "cleaning": "Cleaning",
+        "clean": "Clean"
+      }
+    },
+    "orders": {
+      "title": "Orders",
+      "newOrder": "New Order",
+      "kitchenView": "Kitchen View",
+      "orderHistory": "Order History",
+      "noActive": "No active orders. Take a break!"
+    },
+    "guestRequests": {
+      "title": "Guest Requests",
+      "allRooms": "Every guest service request, across all rooms.",
+      "roleScope": "{{types}} only — filtered to your role.",
+      "openFilter": "Open (pending + in progress)",
+      "empty": "No requests in this view. The tablet's queue is clear.",
+      "start": "Start",
+      "fulfill": "Fulfill"
+    },
+    "maintenance": {
+      "title": "Maintenance",
+      "newRequest": "New Request",
+      "technicians": "Technicians",
+      "recentlyResolved": "Recently Resolved",
+      "nothingResolved": "Nothing resolved yet.",
+      "criticalSection": "Critical",
+      "highSection": "High",
+      "normalSection": "Normal",
+      "lowSection": "Low",
+      "markInProgress": "Mark In-Progress",
+      "markResolved": "Mark Resolved",
+      "room": "Room",
+      "search": "Search by room number, issue, notes…",
+      "filterAll": "All",
+      "start": "Start",
+      "resolve": "Resolve",
+      "cancel": "Cancel request",
+      "toggleAlerts": "Toggle critical alerts",
+      "alertsOn": "Critical alerts on — click to mute",
+      "alertsOff": "Critical alerts off — click to enable",
+      "transitionFailed": "Failed to update request.",
+      "noOpen": "Inbox empty — well done.",
+      "noInProgress": "No active work right now.",
+      "noResolved": "Nothing resolved today yet.",
+      "stats": {
+        "open": "Open",
+        "critical": "Critical",
+        "inProgress": "In progress",
+        "avgWait": "Avg wait",
+        "min": "min"
+      },
+      "columns": {
+        "open": "Open",
+        "inProgress": "In progress",
+        "resolved": "Resolved today"
+      },
+      "urgency": {
+        "critical": "Critical",
+        "high": "High",
+        "medium": "Normal",
+        "low": "Low"
+      },
+      "detail": {
+        "issue": "Issue",
+        "notes": "Notes",
+        "assignedTo": "Assigned to",
+        "unassigned": "Auto-assigned when a tech starts",
+        "timeline": "Timeline",
+        "reported": "Reported",
+        "resolved": "Resolved",
+        "cancelled": "Cancelled",
+        "hours": "h"
+      },
+      "photos": {
+        "before": "Before (broken state)",
+        "after": "After (completed work)",
+        "beforeHint": "Upload before starting work.",
+        "afterHint": "Required before marking the request as resolved.",
+        "add": "Add photo",
+        "empty": "No photos yet.",
+        "uploaded": "Photo uploaded.",
+        "uploadFailed": "Upload failed.",
+        "deleteFailed": "Delete failed."
+      }
+    },
+    "settings": {
+      "title": "Settings",
+      "tabs": {
+        "profile": "Profile",
+        "users": "Users",
+        "rooms": "Rooms & rates",
+        "menu": "Menu",
+        "system": "System",
+        "audit": "Audit log",
+        "integrations": "Integrations"
+      },
+      "rooms": {
+        "title": "Rooms & rates",
+        "summary": "{{n}} rooms · avg ${{rate}} / night",
+        "allTypes": "All types",
+        "bulkAction": "Bulk rate change",
+        "add": "Add room",
+        "addTitle": "Add room",
+        "editTitle": "Edit room",
+        "deleteTitle": "Remove room",
+        "deleteHint": "Permanently delete room #{{number}}? If this room has past stays the system will refuse — mark it out_of_service instead.",
+        "empty": "No rooms yet. Click \"Add room\" to create your first.",
+        "noMatch": "No rooms match that filter.",
+        "number": "Room number",
+        "floor": "Floor",
+        "type": "Type",
+        "proximity": "Proximity",
+        "rate": "Rate / night",
+        "status": "Status",
+        "actions": "Actions",
+        "created": "Room added",
+        "updated": "Saved",
+        "deleted": "Removed",
+        "createFailed": "Couldn't add room",
+        "updateFailed": "Couldn't save",
+        "deleteFailed": "Couldn't remove",
+        "errNumber": "Number must be a positive integer",
+        "errFloor": "Floor must be 0 or more",
+        "errRate": "Rate must be a positive number",
+        "bulkTitle": "Bulk rate adjustment",
+        "bulkHint": "Apply a percentage or flat dollar change to every room (or one type).",
+        "bulkMode": "Mode",
+        "bulkType": "Apply to",
+        "modePercent": "Percent (%)",
+        "modeAbsolute": "Absolute (USD)",
+        "bulkValPercent": "% change (e.g. 10 = +10%, -5 = -5%)",
+        "bulkValAbs": "USD change (e.g. 25 or -10)",
+        "bulkApply": "Apply",
+        "bulkValueErr": "Enter a non-zero number",
+        "bulkDone": "{{n}} room(s) updated",
+        "bulkFailed": "Couldn't apply bulk change"
+      },
+      "integrations": {
+        "loading": "Loading…",
+        "save": "Save",
+        "tg": {
+          "title": "Telegram bot",
+          "configured": "configured",
+          "enabled": "Enable Telegram notifications",
+          "botToken": "Bot token",
+          "botTokenHint": "Get one from @BotFather. The current value is never echoed back — type a new token to replace it.",
+          "chatId": "Default chat ID",
+          "chatIdHint": "Group chat ID (starts with -100…). Add the bot to the group first.",
+          "testChatId": "Send test to (optional)",
+          "testChatPlaceholder": "Defaults to chat ID above",
+          "test": "Test",
+          "saveFirst": "Save the token first",
+          "saved": "Telegram saved",
+          "saveFailed": "Couldn't save Telegram config",
+          "testOk": "Sent ✓ chat: {{chat}}",
+          "testFailed": "Test message failed"
+        },
+        "smtp": {
+          "title": "Email (SMTP)",
+          "configured": "configured",
+          "enabled": "Enable outgoing email",
+          "host": "SMTP host",
+          "port": "Port",
+          "useTls": "Use STARTTLS (recommended)",
+          "username": "Username",
+          "password": "Password",
+          "fromAddress": "From address",
+          "testTo": "Send test to",
+          "test": "Test",
+          "saved": "SMTP saved",
+          "saveFailed": "Couldn't save SMTP config",
+          "testOk": "Sent ✓ to {{to}}",
+          "testFailed": "Test email failed"
+        },
+        "apiTokens": {
+          "title": "API tokens",
+          "hint": "API tokens authenticate requests from external systems (e.g. mobile apps, integrations). Tokens are shown only on creation — store them securely."
+        },
+        "usage": {
+          "title": "How to use API tokens",
+          "headerTitle": "Authorization header",
+          "sampleTitle": "Sample request",
+          "replaceHint": "Replace \"{{placeholder}}\" with the token shown right after you click Add.",
+          "scopesTitle": "What each scope can do",
+          "scopeCol": "Scope",
+          "canDoCol": "What it allows",
+          "examplesCol": "Example endpoints",
+          "copy": "Copy",
+          "copied": "Copied",
+          "copyFailed": "Clipboard blocked",
+          "scopes": {
+            "read": "Read-only access to all GET endpoints — fetch rooms, orders, guests, audit log, etc.",
+            "write": "Read plus create / update operations — check-ins, orders, maintenance updates. No user or settings changes.",
+            "admin": "Full access — same as an admin user, including managing users, settings and backups."
+          },
+          "tipShownOnce": "Shown once",
+          "tipShownOnceText": "The full secret is shown right after creation. Lost it? Revoke and create a new one — you can't recover an old token.",
+          "tipExpiry": "Set an expiry",
+          "tipExpiryText": "Prefer 90 days or less. Expired tokens still appear in the list with status \"expired\" so you can rotate them.",
+          "tipLastUsed": "Last used",
+          "tipLastUsedText": "The list updates the \"Last used\" column on every authenticated call — handy for spotting unused tokens to clean up."
+        }
+      },
+      "system": {
+        "save": "Save changes",
+        "saved": "Settings saved.",
+        "saveFailed": "Failed to save settings.",
+        "noChanges": "No changes to save.",
+        "loading": "Loading…",
+        "backupNow": "Backup now",
+        "backupOk": "Backup downloaded: {{filename}}",
+        "backupFail": "Backup failed",
+        "lastBackup": "Last backup: {{when}}",
+        "never": "Never",
+        "notifTest": "Test notification",
+        "notifTestSent": "Test chime and push sent.",
+        "notifTestBody": "If you can read this, push notifications are working.",
+        "notifTestFail": "Couldn't show desktop notification.",
+        "notifBlocked": "Sound played, but the browser blocked desktop notifications. Enable them in site settings.",
+        "notifNoApi": "This browser doesn't support desktop notifications.",
+        "sections": {
+          "general": "General",
+          "billing": "Billing",
+          "times": "Default times",
+          "wifi": "Wi-Fi (visible on guest tablets)",
+          "notifications": "Notifications",
+          "backup": "Database backup"
+        },
+        "fields": {
+          "hotelName": "Hotel name",
+          "address": "Address",
+          "phone": "Contact phone",
+          "timezone": "Timezone",
+          "taxRate": "Tax rate (e.g. 0.12 = 12%)",
+          "lateFee": "Late check-out fee (fraction of nightly rate)",
+          "currency": "Currency",
+          "checkInTime": "Default check-in time",
+          "checkOutTime": "Default check-out time",
+          "wifiSsid": "Wi-Fi SSID",
+          "wifiPassword": "Wi-Fi password",
+          "soundKitchen": "Play sound for new kitchen orders",
+          "browserPush": "Browser push notifications",
+          "emailCritical": "Email address for critical alerts",
+          "backupAutoEnabled": "Run backups on schedule",
+          "backupSchedule": "Backup schedule (cron)"
+        },
+        "hints": {
+          "timezoneHint": "e.g. Asia/Tashkent",
+          "taxRateHint": "Applied at check-out. Cached for 60s.",
+          "currencyHint": "UZS / USD / EUR",
+          "emailCriticalHint": "Sent room-out-of-service / system errors here.",
+          "backupScheduleHint": "Cron expression — e.g. \"0 3 * * *\" runs nightly at 03:00."
+        }
+      },
+      "menu": {
+        "title": "Menu",
+        "summary": "{{active}} active · {{total}} total",
+        "search": "Search by name or category",
+        "addItem": "Add item",
+        "addTitle": "Add menu item",
+        "editTitle": "Edit menu item",
+        "deleteTitle": "Remove menu item",
+        "deleteHint": "Permanently delete \"{{name}}\"? If this item appears on past orders, the system will refuse and you should hide it instead.",
+        "empty": "No menu items yet. Click \"Add item\" to create your first.",
+        "noMatch": "Nothing matches that search.",
+        "name": "Name",
+        "category": "Category",
+        "price": "Price (USD)",
+        "imageUrl": "Image URL (optional)",
+        "description": "Description (optional)",
+        "availableLabel": "Visible on guest menu",
+        "hidden": "Hidden",
+        "hide": "Hide from menu",
+        "show": "Show on menu",
+        "created": "Menu item added",
+        "updated": "Saved",
+        "deleted": "Removed",
+        "createFailed": "Couldn't add menu item",
+        "updateFailed": "Couldn't save",
+        "deleteFailed": "Couldn't remove item",
+        "errNameShort": "Name is too short",
+        "errCatShort": "Category is too short",
+        "errPrice": "Price must be a positive number"
+      }
+    }
+  },
+  "status": {
+    "room": {
+      "available": "Available",
+      "occupied": "Occupied",
+      "dirty": "Dirty",
+      "cleaning": "Cleaning",
+      "maintenance": "Maintenance",
+      "out_of_service": "Out of service"
+    },
+    "order": {
+      "pending": "Pending",
+      "received": "Received",
+      "preparing": "Preparing",
+      "delivering": "On the way",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    },
+    "urgency": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "critical": "Critical"
+    },
+    "cleaningRemainingSuffix": "left",
+    "cleaningFinishing": "Finishing…",
+    "cleaningCountdownTooltip": "Auto-completes 1 h after start"
+  },
+  "call": {
+    "popoverLabel": "Incoming call",
+    "incoming": "Incoming call",
+    "roomCalling": "Room {{room}}",
+    "answer": "Answer",
+    "decline": "Decline",
+    "connecting": "Connecting…",
+    "inCall": "On call",
+    "hangup": "Hang up"
+  },
+  "notifications": {
+    "openLabel": "Open notifications",
+    "panelLabel": "Notifications",
+    "title": "Notifications",
+    "recent": "Last {{n}}",
+    "empty": "Nothing yet — events appear here in real time.",
+    "markRead": "Mark all read",
+    "markedRead": "{{n}} notification(s) marked read",
+    "dismiss": "Dismiss",
+    "clearAll": "Clear all",
+    "viewAudit": "View audit log"
+  },
+  "audit": {
+    "title": "Audit log",
+    "filter": "Filter by event name…",
+    "exportCsv": "Export CSV",
+    "totalSummary": "{{total}} total — page {{page}}/{{pages}}",
+    "loading": "Loading…",
+    "noEntries": "No entries.",
+    "showPayload": "Show raw payload",
+    "hidePayload": "Hide raw payload",
+    "columns": {
+      "when": "When",
+      "event": "Event",
+      "what": "What happened",
+      "actor": "Actor",
+      "details": "Details"
+    },
+    "prev": "Prev",
+    "next": "Next",
+    "events": {
+      "guest": {
+        "checked_in": "Guest {{guest}} checked into room {{room}}",
+        "checked_out": "Guest {{guest}} checked out (invoice {{invoice}})"
+      },
+      "room": {
+        "status_changed": "Room {{room}}: {{from}} → {{to}}",
+        "cleaning_started": "Cleaning started in room {{room}} by cleaner {{cleaner}}",
+        "cleaned": "Room {{room}} marked clean"
+      },
+      "order": {
+        "received": "Room {{room}} placed an order — {{count}} item(s), total ${{total}}",
+        "status_changed": "Order #{{order}}: {{from}} → {{to}}",
+        "delivered": "Order #{{order}} delivered, total ${{total}}"
+      },
+      "maintenance": {
+        "requested": "Maintenance for room {{room}}: {{issue}} ({{urgency}})",
+        "assigned": "Maintenance #{{request}} assigned to technician {{technician}}",
+        "resolved": "Maintenance #{{request}} resolved in {{minutes}} min"
+      },
+      "service": {
+        "requested": "{{type}} requested from room {{room}}"
+      }
+    }
+  },
+  "login": {
+    "title": "HotelOS",
+    "subtitle": "Sign in to the operations console",
+    "welcomeBack": "Welcome back",
+    "heroTitle": "Run your hotel from one screen.",
+    "heroSubtitle": "Rooms, orders, housekeeping and maintenance — every shift, every signal, in real time.",
+    "heroSecurity": "Encrypted in transit · audit-logged",
+    "username": "Username",
+    "password": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "demoLabel": "Demo credentials",
+    "signIn": "Sign in",
+    "invalid": "Invalid username or password",
+    "accessDenied": "Access denied — your role can't open this page."
+  }
+}

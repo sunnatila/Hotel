@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* HotelOS — Modern Dark design tokens */
+@layer base {
+  :root {
+    /* Background surfaces */
+    --background: 240 28% 7%;
+    --foreground: 240 16% 91%;
+
+    --card: 240 24% 10%;
+    --card-foreground: 240 16% 91%;
+
+    --popover: 240 22% 11%;
+    --popover-foreground: 240 16% 91%;
+
+    /* Primary — violet */
+    --primary: 263 68% 57%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary surface */
+    --secondary: 240 22% 14%;
+    --secondary-foreground: 240 10% 75%;
+
+    /* Muted */
+    --muted: 240 22% 12%;
+    --muted-foreground: 240 9% 52%;
+
+    /* Accent hover surface */
+    --accent: 240 22% 16%;
+    --accent-foreground: 240 16% 91%;
+
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders & inputs */
+    --border: 240 24% 16%;
+    --input: 240 22% 14%;
+    --ring: 263 68% 57%;
+
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+/* Scrollbar — dark styled */
+@layer utilities {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-white/10;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-white/20;
+  }
+
+  .live-pulse {
+    animation: live-pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes live-pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.35; }
+  }
+
+  /* Neon glow helper for violet accent elements */
+  .glow-violet {
+    box-shadow: 0 0 16px rgba(124, 58, 237, 0.35);
+  }
+
+  /* Glass card */
+  .glass {
+    backdrop-filter: blur(12px) saturate(180%);
+    background: rgba(19, 19, 31, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+}
+
+/* Print — show only invoice area */
+@media print {
+  body * { visibility: hidden; }
+  .print-area,
+  .print-area * { visibility: visible; }
+  .print-area {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+  }
+}
